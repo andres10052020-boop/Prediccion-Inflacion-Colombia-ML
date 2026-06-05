@@ -95,7 +95,88 @@ PORT=8000
 
 ## Documentación del despliegue
 
-- **Instrucciones de instalación:** (instrucciones detalladas para instalar el modelo en la plataforma de despliegue)
-- **Instrucciones de configuración:** (instrucciones detalladas para configurar el modelo en la plataforma de despliegue)
-- **Instrucciones de uso:** (instrucciones detalladas para utilizar el modelo en la plataforma de despliegue)
-- **Instrucciones de mantenimiento:** (instrucciones detalladas para mantener el modelo en la plataforma de despliegue)
+- **Instrucciones de instalación:** git clone https://github.com/usuario/Prediccion-Inflacion-Colombia-ML.git
+  
+- Ingresar al proyecto:
+
+cd Prediccion-Inflacion-Colombia-ML
+
+- Crear entorno virtual:
+
+python -m venv venv
+
+- Activar entorno:
+
+source venv/bin/activate
+
+Instalar dependencias:
+
+pip install -r requirements.txt
+
+- **Instrucciones de configuración:** Instrucciones de configuración
+
+Definir variables de entorno:
+
+MODEL_PATH=model.pkl
+PORT=8000
+
+Verificar que el archivo del modelo exista:
+
+model.pkl
+
+
+- **Instrucciones de uso:** Ejecución local
+uvicorn app:app --reload
+
+Acceder a:
+
+http://localhost:8000/docs
+
+- Ejemplo de uso
+
+Solicitud:
+
+{
+  "tasa_interes": 10.5,
+  "desempleo": 9.2,
+  "trm": 4200,
+  "precio_petroleo": 82
+}
+
+- Respuesta:
+
+{
+  "inflacion_predicha": 5.8
+}
+Despliegue en producción
+Crear cuenta en Render.
+Conectar repositorio GitHub.
+Seleccionar servicio Web Service.
+Configurar:
+Build Command:
+pip install -r requirements.txt
+
+- Start Command:
+uvicorn app:app --host 0.0.0.0 --port $PORT 
+
+- **Instrucciones de mantenimiento:** Monitoreo
+Revisar logs semanalmente.
+- Verificar tiempos de respuesta.
+- Monitorear errores HTTP.
+ Actualización del modelo
+- Reentrenar el modelo.
+- Generar nuevo archivo:
+  
+model.pkl
+- Reemplazar archivo anterior.
+- Realizar commit:
+  
+git add .
+git commit -m "Actualización modelo producción"
+git push origin main
+
+ Render realizará redeploy automático.
+- Escalabilidad
+- Migrar a Render Starter o AWS EC2 cuando aumente el tráfico.
+- Implementar caché para consultas frecuentes.
+- Automatizar reentrenamiento mediante pipelines CI/CD.
