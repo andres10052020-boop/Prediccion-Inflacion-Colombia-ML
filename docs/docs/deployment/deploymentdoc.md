@@ -33,6 +33,7 @@ Restricción de tipos de datos.
 Variables sensibles almacenadas como variables de entorno.
 Control de versiones mediante GitHub.
 - **Diagrama de arquitectura:**
+  
 Usuario
    │
    ▼
@@ -50,7 +51,7 @@ Respuesta JSON
 ## Código de despliegue
 
 - **Archivo principal:** app.py
-- 
+
 - estructura del modelo
  deployment/
 │
@@ -61,11 +62,12 @@ Respuesta JSON
 └── README.md
 
 -Codigo principal
-from fastapi import FastAPI
-import pandas as pd
-import joblib
 
-app = FastAPI()
+- from fastapi import FastAPI
+- import pandas as pd
+- import joblib
+
+- app = FastAPI()
 
 model = joblib.load("model.pkl")
 
