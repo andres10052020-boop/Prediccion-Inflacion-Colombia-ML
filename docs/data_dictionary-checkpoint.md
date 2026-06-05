@@ -1,22 +1,36 @@
-# Diccionario de datos
+# Diccionario de Datos
 
-## Base de datos 1
+## Base de Datos 1: Indicadores Macroeconómicos de Colombia
 
-**Agregar una descripción de la tabla o fuente de datos.
+**Descripción de la fuente de datos:**
 
-| Variable | Descripción | Tipo de dato | Rango/Valores posibles | Fuente de datos |
-| --- | --- | --- | --- | --- |
-| clase | Etiqueta de cada una de las imágenes | categórico | [0,11] | La etiqueta se encuentra reportada como los directorios, path: "./vencerlanz09/agricultural-pests-image-dataset"|
-| Catterpillar | Imágenes de orugas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| weevil | Imágenes de orugas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| moth | Imágenes de gorgojos | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| ants | Imágenes de polillas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| snail | Imágenes de caracoles | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| earthworms | Imágenes de lombrices de tierra | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| grasshopper | Imágenes de saltamontes | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| beetle | Imágenes de escarabajos | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| earwig | Imágenes de tijeretas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| wasp | Imágenes de avispas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| slug | Imágenes de babosas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
-| bees | Imágenes de abejas | numpy array | ([100,500],[100,500],3) | El directorio se encuentra en: "./vencerlanz09/agricultural-pests-image-dataset" |
+Esta base de datos contiene información histórica mensual de variables macroeconómicas utilizadas para analizar y predecir el comportamiento de la inflación en Colombia. Los datos provienen de fuentes oficiales como el DANE, Banco de la República y DNP.
+
+| Variable           | Descripción                                             | Tipo de dato      | Rango/Valores posibles    | Fuente de datos              |
+| ------------------ | ------------------------------------------------------- | ----------------- | ------------------------- | ---------------------------- |
+| fecha              | Fecha de observación mensual                            | Fecha             | 2010-2025                 | DANE / Banco de la República |
+| ipc                | Índice de Precios al Consumidor (Inflación mensual)     | Numérico continuo | 0% - 20%                  | DANE                         |
+| tasa_interes       | Tasa de interés de política monetaria                   | Numérico continuo | 0% - 20%                  | Banco de la República        |
+| trm                | Tasa Representativa del Mercado (COP/USD)               | Numérico continuo | 1.500 - 6.000             | Banco de la República        |
+| desempleo          | Tasa de desempleo nacional                              | Numérico continuo | 5% - 25%                  | DANE                         |
+| ipp                | Índice de Precios al Productor                          | Numérico continuo | Variable según periodo    | DANE                         |
+| salario_minimo     | Salario mínimo legal vigente                            | Numérico continuo | Según año correspondiente | Ministerio de Trabajo        |
+| crecimiento_pib    | Variación porcentual del PIB                            | Numérico continuo | -10% a 15%                | DANE                         |
+| exportaciones      | Valor mensual de exportaciones                          | Numérico continuo | Valores positivos         | DANE                         |
+| importaciones      | Valor mensual de importaciones                          | Numérico continuo | Valores positivos         | DANE                         |
+| precio_petroleo    | Precio internacional del petróleo Brent                 | Numérico continuo | 20 - 150 USD/barril       | Banco Mundial                |
+| inflacion_objetivo | Meta de inflación definida por el Banco de la República | Numérico continuo | 2% - 5%                   | Banco de la República        |
+
+## Variable Objetivo
+
+| Variable | Descripción                                                                  | Tipo de dato      | Fuente |
+| -------- | ---------------------------------------------------------------------------- | ----------------- | ------ |
+| ipc      | Inflación mensual que se desea predecir mediante modelos de Machine Learning | Numérico continuo | DANE   |
+
+## Observaciones
+
+* La frecuencia de los datos será mensual.
+* Los datos serán consolidados en una única tabla para facilitar el análisis y modelamiento.
+* Se realizará un proceso de limpieza, transformación y validación previo al entrenamiento de los modelos.
+* La variable objetivo será el IPC mensual.
 
