@@ -7,15 +7,91 @@
 Contenerización mediante Docker.
 Despliegue en Render Cloud.
 Repositorio de código en GitHub.
-- **Requisitos técnicos:** (lista de requisitos técnicos necesarios para el despliegue, como versión de Python, bibliotecas de terceros, hardware, etc.)
-- **Requisitos de seguridad:** (lista de requisitos de seguridad necesarios para el despliegue, como autenticación, encriptación de datos, etc.)
-- **Diagrama de arquitectura:** (imagen que muestra la arquitectura del sistema que se utilizará para desplegar el modelo)
+- **Requisitos técnicos:** Software
+Python 3.11
+FastAPI 0.115+
+Uvicorn 0.30+
+Scikit-Learn 1.5+
+Pandas 2.2+
+NumPy 2.0+
+Joblib 1.4+
+Hardware mínimo
+CPU: 1 vCPU
+RAM: 512 MB
+Disco: 1 GB
+Dependencias
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+joblib
+xgboost
+- **Requisitos de seguridad:** Acceso mediante HTTPS.
+Validación de parámetros de entrada.
+Restricción de tipos de datos.
+Variables sensibles almacenadas como variables de entorno.
+Control de versiones mediante GitHub.
+- **Diagrama de arquitectura:**
+Usuario
+   │
+   ▼
+FastAPI REST API
+   │
+   ▼
+Modelo XGBoost (.pkl)
+   │
+   ▼
+Predicción de Inflación
+   │
+   ▼
+Respuesta JSON
 
 ## Código de despliegue
 
-- **Archivo principal:** (nombre del archivo principal que contiene el código de despliegue)
-- **Rutas de acceso a los archivos:** (lista de rutas de acceso a los archivos necesarios para el despliegue)
-- **Variables de entorno:** (lista de variables de entorno necesarias para el despliegue)
+- **Archivo principal:** app.py
+- 
+- estructura del modelo
+ deployment/
+│
+├── app.py
+├── model.pkl
+├── requirements.txt
+├── Dockerfile
+└── README.md
+
+-Codigo principal
+from fastapi import FastAPI
+import pandas as pd
+import joblib
+
+app = FastAPI()
+
+model = joblib.load("model.pkl")
+
+@app.post("/predict")
+def predict(data: dict):
+
+    df = pd.DataFrame([data])
+
+    prediction = model.predict(df)
+
+    return {
+        "inflacion_predicha": float(prediction[0])
+    }
+
+- **Rutas de acceso a los archivos:**
+  
+| Archivo          | Ruta               |
+| ---------------- | ------------------ |
+| Modelo entrenado | ./model.pkl        |
+| Aplicación       | ./app.py           |
+| Dependencias     | ./requirements.txt |
+
+- **Variables de entorno:**
+MODEL_PATH=model.pkl
+ENVIRONMENT=production
+PORT=8000
 
 ## Documentación del despliegue
 
